@@ -1,0 +1,263 @@
+/* ===== RESET & BASE ===== */
+/* Xóa margin, padding mặc định của trình duyệt */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Tính kích thước phần tử bao gồm cả padding và border */
+}
+
+/* Cài đặt chung cho toàn bộ trang */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif; /* Font chữ */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Nền chuyển màu tím */
+    min-height: 100vh; /* Chiều cao tối thiểu bằng chiều cao màn hình */
+    color: #333; /* Màu chữ mặc định */
+}
+
+/* ===== HEADER - Phần đầu trang ===== */
+header {
+    background: linear-gradient(135deg, #4CAF50, #45a049); /* Nền xanh lá chuyển màu */
+    color: white;
+    padding: 25px 0;
+    text-align: center; /* Căn giữa chữ */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* Đổ bóng phía dưới */
+}
+
+header h1 {
+    font-size: 2em; /* Cỡ chữ tiêu đề */
+    letter-spacing: 1px; /* Khoảng cách giữa các chữ cái */
+}
+
+header p {
+    margin-top: 5px;
+    font-size: 1.1em;
+    opacity: 0.9; /* Làm mờ nhẹ chữ phụ */
+}
+
+/* ===== CONTAINER - Khung chứa nội dung chính ===== */
+.container {
+    width: 90%;
+    max-width: 1000px; /* Chiều rộng tối đa */
+    margin: 30px auto; /* Căn giữa trang */
+    padding-bottom: 30px;
+}
+
+/* ===== BẢNG DANH SÁCH SINH VIÊN (dùng trong index.html) ===== */
+.student-table {
+    width: 100%;
+    border-collapse: collapse; /* Gộp viền các ô lại */
+    background: white;
+    border-radius: 12px; /* Bo góc bảng */
+    overflow: hidden; /* Ẩn phần tràn ra ngoài bo góc */
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15); /* Đổ bóng */
+}
+
+/* Hàng tiêu đề bảng */
+.student-table thead {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+}
+
+.student-table th {
+    padding: 15px 20px;
+    text-align: center;
+    font-size: 1.05em;
+    letter-spacing: 0.5px;
+}
+
+/* Các ô dữ liệu trong bảng */
+.student-table td {
+    padding: 12px 20px;
+    text-align: center;
+    border-bottom: 1px solid #eee; /* Đường kẻ giữa các hàng */
+}
+
+/* Hiệu ứng khi di chuột vào hàng */
+.student-table tbody tr {
+    transition: all 0.3s ease; /* Chuyển động mượt */
+}
+
+.student-table tbody tr:hover {
+    background-color: #e8f5e9; /* Đổi nền xanh nhạt khi di chuột */
+    transform: scale(1.01); /* Phóng to nhẹ */
+}
+
+/* Hàng cuối cùng không cần đường kẻ dưới */
+.student-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ===== NÚT "XEM" - liên kết tới trang cá nhân ===== */
+.btn-view {
+    display: inline-block;
+    padding: 6px 18px;
+    background: linear-gradient(135deg, #4CAF50, #45a049); /* Nền xanh lá */
+    color: white;
+    text-decoration: none; /* Bỏ gạch chân link */
+    border-radius: 20px; /* Bo tròn nút */
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+/* Hiệu ứng khi di chuột vào nút Xem */
+.btn-view:hover {
+    background: linear-gradient(135deg, #45a049, #388e3c);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.5);
+    transform: translateY(-2px); /* Nút nhấc lên 2px */
+}
+
+/* Nút "Xem" bị vô hiệu hóa (chưa có trang cá nhân) */
+.btn-view.btn-disabled {
+    background: linear-gradient(135deg, #bbb, #999); /* Nền xám */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    cursor: default; /* Con trỏ mặc định, không phải bàn tay */
+    pointer-events: none; /* Không cho click */
+    opacity: 0.6; /* Làm mờ */
+}
+
+/* Hàng được tô nổi bật (Phạm Thị Minh Thư) */
+.highlight-row {
+    background-color: #e8f5e9 !important; /* Nền xanh nhạt */
+}
+
+.highlight-row td {
+    color: #2e7d32; /* Chữ xanh đậm */
+}
+
+/* ===== TRANG CÁ NHÂN (dùng trong profiles/110125170.html) ===== */
+
+/* Thẻ thông tin cá nhân: chứa ảnh + thông tin */
+.profile-card {
+    background: white;
+    padding: 30px;
+    margin-top: 20px;
+    display: flex; /* Xếp ảnh và thông tin nằm ngang */
+    align-items: center; /* Căn giữa theo chiều dọc */
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+/* Ảnh đại diện hình tròn */
+.profile-card img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%; /* Bo tròn thành hình tròn */
+    margin-right: 30px;
+    object-fit: cover; /* Cắt ảnh vừa khung, không bị méo */
+    border: 4px solid #4CAF50; /* Viền xanh lá */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Tên trong thẻ profile */
+.profile-card .info h2 {
+    font-size: 1.6em;
+    color: #2e7d32;
+    margin-bottom: 8px;
+}
+
+.profile-card .info p {
+    margin: 5px 0;
+    font-size: 1.05em;
+}
+
+/* Link trong thẻ profile (ví dụ: Facebook) */
+.profile-card .info a {
+    color: #1976d2; /* Màu xanh dương */
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.profile-card .info a:hover {
+    text-decoration: underline; /* Gạch chân khi di chuột */
+}
+
+/* ===== CÁC PHẦN NỘI DUNG (Giới thiệu, Sở thích, Âm nhạc) ===== */
+.section {
+    background: white;
+    margin-top: 20px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+/* Tiêu đề của mỗi phần */
+.section h2 {
+    color: #2e7d32;
+    margin-bottom: 12px;
+    font-size: 1.3em;
+}
+
+/* Danh sách trong phần sở thích */
+.section ul {
+    padding-left: 25px; /* Thụt vào cho đẹp */
+}
+
+.section ul li {
+    padding: 5px 0;
+    font-size: 1.05em;
+}
+
+.section p {
+    line-height: 1.7; /* Khoảng cách giữa các dòng */
+    font-size: 1.05em;
+}
+
+/* ===== NÚT QUAY VỀ DANH SÁCH ===== */
+.btn-back {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 25px;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(76, 175, 80, 0.3);
+}
+
+.btn-back:hover {
+    background: linear-gradient(135deg, #45a049, #388e3c);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.5);
+    transform: translateY(-2px);
+}
+
+/* ===== CHÂN TRANG ===== */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #333;
+    color: white;
+    margin-top: 30px;
+    font-size: 0.95em;
+}
+
+/* ===== RESPONSIVE - Tự động điều chỉnh khi màn hình nhỏ (điện thoại) ===== */
+@media (max-width: 768px) {
+    .container {
+        width: 95%; /* Rộng hơn trên màn hình nhỏ */
+    }
+    
+    /* Ảnh và thông tin xếp dọc thay vì ngang */
+    .profile-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .profile-card img {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    
+    /* Thu nhỏ chữ trong bảng */
+    .student-table th,
+    .student-table td {
+        padding: 10px 8px;
+        font-size: 0.9em;
+    }
+    
+    header h1 {
+        font-size: 1.5em;
+    }
+}
